@@ -1,0 +1,763 @@
+												GIT
+
+Terniminology (වචන මාලාව)
+	<< Diagram එක බලන්න >>
+
+	Repostiory / Repo : Git විසින් හදන, Project එකේ Folder එක
+	
+	Branch : Project එකේ, ප්‍රධාන හෝ අනු කොටස් වල ගලායාම
+
+			උදා:- 	Main Branch එක කියන්නේ, Friends TV Series එක වගේ
+					අනිත් Branches කියන්නේ, Friends Reunion Film එක වගේ.
+					(Main Branch එකේ Flow එකට හානියක් නොවන ලෙස, අනෙක් Branches, Main Branch එකට Add කළ යුතුය)
+
+	Commit : කරන ලද වෙනස් කම් Save කිරීමයි. මෙහිදී කරපු වෙනස්කම, දැනුවත් කිරීමට, Message එකක් දමනු 			 ලබයි. කලින් කරපු වෙනස්කම් ඉක්මනින් හඳුනාගැනීමට මෙය වැදගත් වේ.
+
+	Push : 	Local Machine එකේ සිට, Github එකට, Repostiory එක Upload කළ හැක
+	Pull :  Github එකේ සිට, Local Machine එකට, Repository එක Download කළ හැක
+
+	
+	
+	Pull Request : කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට ඉල්ලන 					Request එක
+
+	Folk : 	Edit කරන්න අවසර නැති Repo එකක්, Clone කරලා, එකේ Edits කරලා, පස්සේ,  Main Branch එකට 			Pull කරන්න අවසර ඉල්ලන Methord එකක්.
+
+	Tags : එක් Version එකකට අදාළ, Files, Zip කිරීමට භාවිතා කරයි.
+
+	
+	Collabrators : Project එක සාදන්න දායක වෙන, පිරිසයි. මෙයාලට, Repo එක Delete කරන්නයි, තව 					   Collabratros ලට Invite කරන්නයි බැහැ. වෙන ඕන දෙයක් පුළුවන්.
+
+
+
+							Git භාවිතා කිරීමේ පියවර
+						--------------------------------
+
+
+01) 	cd ___directory___
+		Project Folder තෝරා දිය යුතුය.
+
+
+
+02) 	git init
+		offline, Repostiory එක හදන්න, අදාළ Local Folder එක සුදානම් කරවයි. මෙහිදී, .git නම් File එකක් සෑදේ.
+
+
+03) 	git status
+		Folder එකේ, 
+					Branch එක, 
+					Repo එකට Add නොකළ (Untrack) Files, 
+					Commit කළ Files වැනිදෑ බලාගත හැක.
+
+
+		(සෑම රතු පාට File එකක්ම Add කළ යුතු වේ.)
+
+
+
+
+04) 	git add --all
+		Offline Repo එකට, Folder එකේ ඇති, Add නොකළ (Untrack) Files, සියල්ල්ලම එකවර, Repo එකට Add කළ හැක.
+
+
+
+05) 	git add __File Name____
+		Offline Repo එකට Add නොකළ (Untrack) Files, එකින් එක, Repo එකට Add කළ හැක
+			උදා:- git add BracketBalancing.py"
+
+
+
+
+06)		git commit -m "__Message__"
+		Offlice Repo එකේ, සිදු වූ වෙනස් කම් Save කළ හැක. එහිදී, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ, එය, -m අකුරට පසුපසින් දමනු ලබයි.
+				උදා:- git commit -m "Updated to the new React JS version"
+
+
+දැන්, Offline Repo එක, Online Github එකට shift කළ හැක. 
+
+
+07)		git remote add origin https://github.com/__github username____ / ____Reposotory Name____.git
+		Offline Repostiory එකට, Link විය යුතු, Online Github Repostiory එක, හඳුන්වා දේ.
+				උදා:- git remote add origin https://github.com/Vikasitha444/bracketbalancing.git
+
+
+
+08)		git branch --move __Branch Name__ 
+		[Expectation : මේක එක පාරක් කළාම ඇති]
+		Repostiory එක, Link කළ යුතු Branch එක තෝරාගනී. (මෙහිදී, --move වෙනුවට -M භාවිතා කළ හැක)
+				උදා:- git branch -M main
+		
+
+09)		git push -u origin __Branch Name__
+		Reposioty එක Local Machine එකේ සිට, Github එකට, Upload කළ හැක.
+				උදා:- git push -u origin main		
+
+
+
+
+
+ඉන්පසු, මෙතනින් ඉදිරියට ඇති Github Complex Tasks සිදු කර ගන්න ආකාරය බලමු.
+
+	- Github වල, Complex Tasks (Github එකේ වෙනස් වුන දේවල්, Local Repo එකේ වෙනස් කිරීම, Branches සැදීම, වගේ දේවල්) CMD Tools වලින් කිරීම, එතරම් Practical නොවේ. 
+
+	- 	එම නිසා, Github Desktop එක හදුන්වා දී ඇත.
+
+	- 	Github Desktop, Local (Offline) Repositories පහසුවෙන් Manage කිරීමට නිර්මාණය කර ඇත. 
+
+	-	ඒ මෙන්ම වෙනස්කම් Github Online Repository එකේ Update කිරීමද කළ හැක.
+
+
+	- අපිට කරන්න තියෙන්නේ, Repo එක විදිහට, Project Folder එක තෝරා දීම පමණයි. ඒකෙ සිදු වෙන හැම වෙනස්කමක්ම Github Desktop එකට Track කරන්න පුළුවන්. 
+
+
+
+
+
+		
+
+
+					Github Desktop එකෙන්, git Commands වලින් වුන දේවල් පහසුවෙන් කිරීම.
+					(Github Desktop Open කරගෙන මේ වැඩ ටික කරන්න)
+					--------------------------------------------------------------------
+	
+Step 01) Repo එකට, Files, සියල්ල්ලම එකවර, Add කිරීම.
+			පියවර 01:- Files
+			පියවර 02:- Add local repository
+			පියවර 03:- Choose
+
+
+Step 02) Link විය යුතු, Online Github Repostiory එක, තේරීම.
+			පියවර 01 :- වමේ උඩම Dropdown එක, Click කිරීම
+			පියවර 02 :- Select the Repository
+
+Step 03) Repo එක Save විය යුතු Branch එක තෝරාගැනීම. හෝ අවශ්‍ය නම් Branch එක වෙනස් කිරීම. නැත්නම් 			 අලුත් Branch එකක් සෑදීම
+			පියවර :- මැද උඩම "Currunt Branch" Dropdown එකෙන් Repo එක Save විය යුතු Branch එක තෝරාගන්න
+					  නැතිනම්, අලුත් Branch එකක් සාදා ගන්න.
+
+
+
+step 04) දැන්, Github Desktop එක විසින්, ඔබ තෝරාගත් Local Foldare එක ඇතුලේ සිදුවන, සියලුම වෙනස්කම්, 			 හඳුනා ගනී. එම නිසා, ඔබ, කිසිවක් නොසිතා, Project එක හදන්න. වෙනස්කම් ගැන, Github Desktop එක 			බලාගනී.
+
+
+Step 05) Offlice Repo එකේ, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ. එය, Summary (Required තීරුවේ 		  ඇතුලත් කළ හැක). ඉන්පසු "Commit to __Branch Name__" Button එක Click කරන්න.
+
+
+
+Step 06) Reposioty එක Local Machine එකේ සිට, Github එකට, Upload කරන්න
+			පියවර :- දකුණේ උඩම "Fetch Origin" Dropdown එක Click කරන්න
+
+
+
+								
+	
+
+
+
+								Git + VS Code
+						----------------------------------------
+
+- Code එකක් ලියන විට, හැක Change එකක්ම, එකින් එක, Track කිරීම ප්‍රායෝගික නොවේ. එම නිසා,
+
+- CMD එකේ Run කරන, Steps 08, Code එක Run කරලා, පස්සේ, ඒ Project File එක, VS Code එකට දාන්න විතරයි තියෙන්නේ.
+
+
+
+
+පරණ Commit එකක් නැවත ගැනීම
+---------------------------------
+	- පරණ Commit කරපු Version එකකට නැවත යාමට අවශ්‍ය නම්, Github Desktop භාවිතා කළ යුතු වේ.
+
+	- Github Desktop හී "History" Tab එක Click කරන්න.
+
+	- ලබා ගැනීමට අවශ්‍ය Commit එක උඩ Right Click කරන්න. ඉන් පසු, "Checkout Commit " යන Button එක Click කරන්න.
+
+	- මෙලෙස පරණ Commit කළ Version එකකට පහසුවෙන් මාරු විය හැක.
+
+
+
+
+
+	
+
+
+
+								Pull Requests
+						--------------------------------
+
+- 	Pull Request කියන්නේ, කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට 	ඉල්ලන Request එකයි.
+
+-	Pull Request එකක් කලාට පස්සේ, Main Branch එකේ තියෙන, Files වල, ඇතුලේ Codes වෙනස් වීම සිදු වේ.
+
+
+	#Pull Requests.png එක බලන්න
+
+-	Pull Request එකක් කරද්දී, වෙනස් වෙන Files, Codes ගැන Full Comaparisan එකක් ලබාදෙනවා. මේකේ, 		රතුපාටින් පෙන්නන්නේ, අයින් වෙච්ච දේවල්, කොළපාටින් පෙන්නනේ, Add වුන දේවල්.
+
+	
+
+	#Comparisam.png එක බලන්න
+
+
+
+
+Marge Conficts
+---------------
+* Marge Confict කියන්නේ, Main Branch එකට, Pull Request එකක් එද්දී, පරස්පරතා තියෙන්න පුළුවන්. මේවා Slove කරන්න, Github එකෙන්ම Option එකක් දීලා තියෙනවා.
+
+
+	වැඩි විස්තර සඳහා, මේ Link එකට යන්න "https://youtu.be/Y6MMLzUZN0Y"
+
+
+
+							
+
+
+
+
+
+
+
+									Changes Revert කරන්න
+									------------------------
+පියවර 01 : Github Desktop එකේ, History එකට යන්න
+පියවර 02 : Right Click කරන්න
+පියවර 03 : "Changes Revert" Button එක Click කරන්න.
+
+
+
+
+
+
+
+
+
+							Git / Github වලින් දේවල් Remove කිරීම
+						------------------------------------------
+
+	01) Remove the caches in git 
+				"del .git\index.lock"
+
+	(VERY DANGOURUS COMMAND)
+	02) Remove commit from github:
+			 පියවර 01:- 	cd "__Repo එක පවතින Directoryය____"
+			 පියවර 02:- 	git reset --soft HEAD~____Delete කරන්න ඕන, Commit එකේ අංකය__
+			 පියවර 03 :-		git push origin +___Brach එකේ නම___ --force
+			 	
+			 	Eg:-  	"git reset --soft HEAD~1"
+			 			"git push origin +main --force"
+
+
+	03)	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------
+												GIT
+
+Terniminology (වචන මාලාව)
+	<< Diagram එක බලන්න >>
+
+	Repostiory / Repo : Git විසින් හදන, Project එකේ Folder එක
+	
+	Branch : Project එකේ, ප්‍රධාන හෝ අනු කොටස් වල ගලායාම
+
+			උදා:- 	Main Branch එක කියන්නේ, Friends TV Series එක වගේ
+					අනිත් Branches කියන්නේ, Friends Reunion Film එක වගේ.
+					(Main Branch එකේ Flow එකට හානියක් නොවන ලෙස, අනෙක් Branches, Main Branch එකට Add කළ යුතුය)
+
+	Commit : කරන ලද වෙනස් කම් Save කිරීමයි. මෙහිදී කරපු වෙනස්කම, දැනුවත් කිරීමට, Message එකක් දමනු 			 ලබයි. කලින් කරපු වෙනස්කම් ඉක්මනින් හඳුනාගැනීමට මෙය වැදගත් වේ.
+
+	Push : 	Local Machine එකේ සිට, Github එකට, Repostiory එක Upload කළ හැක
+	Pull :  Github එකේ සිට, Local Machine එකට, Repository එක Download කළ හැක
+
+	
+	
+	Pull Request : කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට ඉල්ලන 					Request එක
+
+	Folk : 	Edit කරන්න අවසර නැති Repo එකක්, Clone කරලා, එකේ Edits කරලා, පස්සේ,  Main Branch එකට 			Pull කරන්න අවසර ඉල්ලන Methord එකක්.
+
+	Tags : එක් Version එකකට අදාළ, Files, Zip කිරීමට භාවිතා කරයි.
+
+	
+	Collabrators : Project එක සාදන්න දායක වෙන, පිරිසයි. මෙයාලට, Repo එක Delete කරන්නයි, තව 					   Collabratros ලට Invite කරන්නයි බැහැ. වෙන ඕන දෙයක් පුළුවන්.
+
+
+
+
+
+00) 	cd ___directory___
+		Project Folder තෝරා දිය යුතුය.
+
+
+
+00) 	git init
+		offline, Repostiory එක හදන්න, අදාළ Local Folder එක සුදානම් කරවයි. මෙහිදී, .git නම් File එකක් සෑදේ.
+
+
+00) 	git status
+		Folder එකේ, 
+					Branch එක, 
+					Repo එකට Add නොකළ (Untrack) Files, 
+					Commit කළ Files වැනිදෑ බලාගත හැක.
+
+
+		(සෑම රතු පාට File එකක්ම Add කළ යුතු වේ.)
+
+
+
+
+00) 	git add --all
+		Offline Repo එකට, Folder එකේ ඇති, Add නොකළ (Untrack) Files, සියල්ල්ලම එකවර, Repo එකට Add කළ හැක.
+
+
+
+00) 	git add __File Name____
+		Offline Repo එකට Add නොකළ (Untrack) Files, එකින් එක, Repo එකට Add කළ හැක
+			උදා:- git add BracketBalancing.py"
+
+
+
+
+00)		git commit -m "__Message__"
+		Offlice Repo එකේ, සිදු වූ වෙනස් කම් Save කළ හැක. එහිදී, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ, එය, -m අකුරට පසුපසින් දමනු ලබයි.
+				උදා:- git commit -m "Updated to the new React JS version"
+
+
+දැන්, Offline Repo එක, Online Github එකට shift කළ හැක. 
+
+
+00)		git remote add origin https://github.com/__github username____ / ____Reposotory Name____.git
+		Offline Repostiory එකට, Link විය යුතු, Online Github Repostiory එක, හඳුන්වා දේ.
+				උදා:- git remote add origin https://github.com/Vikasitha444/bracketbalancing.git
+
+
+
+00)		git branch --move __Branch Name__ 
+		[Expectation : මේක එක පාරක් කළාම ඇති]
+		Repostiory එක, Link කළ යුතු Branch එක තෝරාගනී. (මෙහිදී, --move වෙනුවට -M භාවිතා කළ හැක)
+				උදා:- git branch -M main
+		
+
+00)		git push -u origin __Branch Name__
+		Reposioty එක Local Machine එකේ සිට, Github එකට, Upload කළ හැක.
+				උදා:- git push -u origin main		
+
+
+
+
+
+
+
+
+
+Github Complex Tasks
+	- Github වල, Complex Tasks (Github එකේ වෙනස් වුන දේවල්, Local Repo එකේ වෙනස් කිරීම, Branches සැදීම, වගේ දේවල්) CMD Tools වලින් කිරීම, එතරම් Practical නොවේ. 
+
+	- 	එම නිසා, Github Desktop එක හදුන්වා දී ඇත.
+
+	- 	Github Desktop, Local (Offline) Repositories පහසුවෙන් Manage කිරීමට නිර්මාණය කර ඇත. 
+
+	-	ඒ මෙන්ම වෙනස්කම් Github Online Repository එකේ Update කිරීමද කළ හැක.
+
+
+	- අපිට කරන්න තියෙන්නේ, Repo එක විදිහට, Project Folder එක තෝරා දීම පමණයි. ඒකෙ සිදු වෙන හැම වෙනස්කමක්ම Github Desktop එකට Track කරන්න පුළුවන්. 
+
+
+
+
+
+
+
+
+					Github Desktop එකෙන්, git Commands වලින් වුන දේවල් පහසුවෙන් කිරීම.
+					(Github Desktop Open කරගෙන මේ වැඩ ටික කරන්න)
+					--------------------------------------------------------------------
+	
+Step 01) Repo එකට, Files, සියල්ල්ලම එකවර, Add කිරීම.
+			පියවර 01:- Files
+			පියවර 02:- Add local repository
+			පියවර 03:- Choose
+
+
+Step 02) Link විය යුතු, Online Github Repostiory එක, තේරීම.
+			පියවර 01 :- වමේ උඩම Dropdown එක, Click කිරීම
+			පියවර 02 :- Select the Repository
+
+Step 03) Repo එක Save විය යුතු Branch එක තෝරාගැනීම. හෝ අවශ්‍ය නම් Branch එක වෙනස් කිරීම. නැත්නම් 			 අලුත් Branch එකක් සෑදීම
+			පියවර :- මැද උඩම "Currunt Branch" Dropdown එකෙන් Repo එක Save විය යුතු Branch එක තෝරාගන්න
+					  නැතිනම්, අලුත් Branch එකක් සාදා ගන්න.
+
+
+
+step 04) දැන්, Github Desktop එක විසින්, ඔබ තෝරාගත් Local Foldare එක ඇතුලේ සිදුවන, සියලුම වෙනස්කම්, 			 හඳුනා ගනී. එම නිසා, ඔබ, කිසිවක් නොසිතා, Project එක හදන්න. වෙනස්කම් ගැන, Github Desktop එක 			බලාගනී.
+
+
+Step 05) Offlice Repo එකේ, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ. එය, Summary (Required තීරුවේ 		  ඇතුලත් කළ හැක). ඉන්පසු "Commit to __Branch Name__" Button එක Click කරන්න.
+
+
+
+Step 06) Reposioty එක Local Machine එකේ සිට, Github එකට, Upload කරන්න
+			පියවර :- දකුණේ උඩම "Fetch Origin" Dropdown එක Click කරන්න
+
+
+
+
+
+
+								Pull Requests
+						--------------------------------
+
+- 	Pull Request කියන්නේ, කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට 	ඉල්ලන Request එකයි.
+
+-	Pull Request එකක් කලාට පස්සේ, Main Branch එකේ තියෙන, Files වල, ඇතුලේ Codes වෙනස් වීම සිදු වේ.
+
+
+	#Pull Requests.png එක බලන්න
+
+-	Pull Request එකක් කරද්දී, වෙනස් වෙන Files, Codes ගැන Full Comaparisan එකක් ලබාදෙනවා. මේකේ, 		රතුපාටින් පෙන්නන්නේ, අයින් වෙච්ච දේවල්, කොළපාටින් පෙන්නනේ, Add වුන දේවල්.
+
+	
+
+	#Comparisam.png එක බලන්න
+
+
+
+
+Marge Conficts
+---------------
+* Marge Confict කියන්නේ, Main Branch එකට, Pull Request එකක් එද්දී, පරස්පරතා තියෙන්න පුළුවන්. මේවා Slove කරන්න, Github එකෙන්ම Option එකක් දීලා තියෙනවා.
+
+
+	වැඩි විස්තර සඳහා, මේ Link එකට යන්න "https://youtu.be/Y6MMLzUZN0Y"
+
+
+
+							
+
+
+									Changes Revert කරන්න
+									------------------------
+පියවර 01 : Github Desktop එකේ, History එකට යන්න
+පියවර 02 : Right Click කරන්න
+පියවර 03 : "Changes Revert" Button එක Click කරන්න.
+
+
+
+
+
+
+
+
+
+										------------
+										|	GIT 	|
+										------------
+
+								Terniminology (වචන මාලාව)
+							--------------------------------------
+	
+<< Diagram එක බලන්න >>
+
+Repostiory / Repo : Git විසින් හදන, Project එකේ Folder එක
+
+Branch : Project එකේ, ප්‍රධාන හෝ අනු කොටස් වල ගලායාම
+
+		උදා:- 	Main Branch එක කියන්නේ, Friends TV Series එක වගේ
+				අනිත් Branches කියන්නේ, Friends Reunion Film එක වගේ.
+				(Main Branch එකේ Flow එකට හානියක් නොවන ලෙස, අනෙක් Branches, Main Branch එකට Add කළ යුතුය)
+
+Commit : කරන ලද වෙනස් කම් Save කිරීමයි. මෙහිදී කරපු වෙනස්කම, දැනුවත් කිරීමට, Message එකක් දමනු 			 ලබයි. කලින් කරපු වෙනස්කම් ඉක්මනින් හඳුනාගැනීමට මෙය වැදගත් වේ.
+
+Push : 	Local Machine එකේ සිට, Github එකට, Repostiory එක Upload කළ හැක
+Pull :  Github එකේ සිට, Local Machine එකට, Repository එක Download කළ හැක
+
+
+
+Pull Request : කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට ඉල්ලන 					Request එක
+
+Folk : 	Edit කරන්න අවසර නැති Repo එකක්, Clone කරලා, එකේ Edits කරලා, පස්සේ,  Main Branch එකට 			Pull කරන්න අවසර ඉල්ලන Methord එකක්.
+
+Tags : එක් Version එකකට අදාළ, Files, Zip කිරීමට භාවිතා කරයි.
+
+
+Collabrators : Project එක සාදන්න දායක වෙන, පිරිසයි. මෙයාලට, Repo එක Delete කරන්නයි, තව 					   Collabratros ලට Invite කරන්නයි බැහැ. වෙන ඕන දෙයක් පුළුවන්.
+
+
+
+							Git භාවිතා කිරීමේ පියවර
+						--------------------------------
+
+
+01) 	cd ___directory___
+		Project Folder තෝරා දිය යුතුය.
+
+
+
+02) 	git init
+		offline, Repostiory එක හදන්න, අදාළ Local Folder එක සුදානම් කරවයි. මෙහිදී, .git නම් File එකක් සෑදේ.
+
+
+03) 	git status
+		Folder එකේ, 
+					Branch එක, 
+					Repo එකට Add නොකළ (Untrack) Files, 
+					Commit කළ Files වැනිදෑ බලාගත හැක.
+
+
+		(සෑම රතු පාට File එකක්ම Add කළ යුතු වේ.)
+
+
+
+
+04) 	git add --all
+		Offline Repo එකට, Folder එකේ ඇති, Add නොකළ (Untrack) Files, සියල්ල්ලම එකවර, Repo එකට Add කළ හැක.
+
+
+
+05) 	git add __File Name____
+		Offline Repo එකට Add නොකළ (Untrack) Files, එකින් එක, Repo එකට Add කළ හැක
+			උදා:- git add BracketBalancing.py"
+
+
+
+
+06)		git commit -m "__Message__"
+		Offlice Repo එකේ, සිදු වූ වෙනස් කම් Save කළ හැක. එහිදී, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ, එය, -m අකුරට පසුපසින් දමනු ලබයි.
+				උදා:- git commit -m "Updated to the new React JS version"
+
+
+දැන්, Offline Repo එක, Online Github එකට shift කළ හැක. 
+
+
+07)		git remote add origin https://github.com/__github username____ / ____Reposotory Name____.git
+		Offline Repostiory එකට, Link විය යුතු, Online Github Repostiory එක, හඳුන්වා දේ.
+				උදා:- git remote add origin https://github.com/Vikasitha444/bracketbalancing.git
+
+
+
+08)		git branch --move __Branch Name__ 
+		[Expectation : මේක එක පාරක් කළාම ඇති]
+		Repostiory එක, Link කළ යුතු Branch එක තෝරාගනී. (මෙහිදී, --move වෙනුවට -M භාවිතා කළ හැක)
+				උදා:- git branch -M main
+		
+
+09)		git push -u origin __Branch Name__
+		Reposioty එක Local Machine එකේ සිට, Github එකට, Upload කළ හැක.
+				උදා:- git push -u origin main		
+
+
+
+
+
+ඉන්පසු, මෙතනින් ඉදිරියට ඇති Github Complex Tasks සිදු කර ගන්න ආකාරය බලමු.
+
+	- Github වල, Complex Tasks (Github එකේ වෙනස් වුන දේවල්, Local Repo එකේ වෙනස් කිරීම, Branches සැදීම, වගේ දේවල්) CMD Tools වලින් කිරීම, එතරම් Practical නොවේ. 
+
+	- 	එම නිසා, Github Desktop එක හදුන්වා දී ඇත.
+
+	- 	Github Desktop, Local (Offline) Repositories පහසුවෙන් Manage කිරීමට නිර්මාණය කර ඇත. 
+
+	-	ඒ මෙන්ම වෙනස්කම් Github Online Repository එකේ Update කිරීමද කළ හැක.
+
+
+	- අපිට කරන්න තියෙන්නේ, Repo එක විදිහට, Project Folder එක තෝරා දීම පමණයි. ඒකෙ සිදු වෙන හැම වෙනස්කමක්ම Github Desktop එකට Track කරන්න පුළුවන්. 
+
+
+
+
+
+		
+
+
+					Github Desktop එකෙන්, git Commands වලින් වුන දේවල් පහසුවෙන් කිරීම.
+					(Github Desktop Open කරගෙන මේ වැඩ ටික කරන්න)
+					--------------------------------------------------------------------
+	
+Step 01) Repo එකට, Files, සියල්ල්ලම එකවර, Add කිරීම.
+			පියවර 01:- Files
+			පියවර 02:- Add local repository
+			පියවර 03:- Choose
+
+
+Step 02) Link විය යුතු, Online Github Repostiory එක, තේරීම.
+			පියවර 01 :- වමේ උඩම Dropdown එක, Click කිරීම
+			පියවර 02 :- Select the Repository
+
+Step 03) Repo එක Save විය යුතු Branch එක තෝරාගැනීම. හෝ අවශ්‍ය නම් Branch එක වෙනස් කිරීම. නැත්නම් 			 අලුත් Branch එකක් සෑදීම
+			පියවර :- මැද උඩම "Currunt Branch" Dropdown එකෙන් Repo එක Save විය යුතු Branch එක තෝරාගන්න
+					  නැතිනම්, අලුත් Branch එකක් සාදා ගන්න.
+
+
+
+step 04) දැන්, Github Desktop එක විසින්, ඔබ තෝරාගත් Local Foldare එක ඇතුලේ සිදුවන, සියලුම වෙනස්කම්, 			 හඳුනා ගනී. එම නිසා, ඔබ, කිසිවක් නොසිතා, Project එක හදන්න. වෙනස්කම් ගැන, Github Desktop එක 			බලාගනී.
+
+
+Step 05) Offlice Repo එකේ, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ. එය, Summary (Required තීරුවේ 		  ඇතුලත් කළ හැක). ඉන්පසු "Commit to __Branch Name__" Button එක Click කරන්න.
+
+
+
+Step 06) Reposioty එක Local Machine එකේ සිට, Github එකට, Upload කරන්න
+			පියවර :- දකුණේ උඩම "Fetch Origin" Dropdown එක Click කරන්න
+
+
+
+								
+	
+
+
+
+								Git + VS Code
+						----------------------------------------
+
+- Code එකක් ලියන විට, හැක Change එකක්ම, එකින් එක, Track කිරීම ප්‍රායෝගික නොවේ. එම නිසා,
+
+- CMD එකේ Run කරන, Steps 08, Code එක Run කරලා, පස්සේ, ඒ Project File එක, VS Code එකට දාන්න විතරයි තියෙන්නේ.
+
+
+
+
+පරණ Commit එකක් නැවත ගැනීම
+---------------------------------
+	- පරණ Commit කරපු Version එකකට නැවත යාමට අවශ්‍ය නම්, Github Desktop භාවිතා කළ යුතු වේ.
+
+	- Github Desktop හී "History" Tab එක Click කරන්න.
+
+	- ලබා ගැනීමට අවශ්‍ය Commit එක උඩ Right Click කරන්න. ඉන් පසු, "Checkout Commit " යන Button එක Click කරන්න.
+
+	- මෙලෙස පරණ Commit කළ Version එකකට පහසුවෙන් මාරු විය හැක.
+
+
+
+
+
+	
+
+
+
+								Pull Requests
+						--------------------------------
+
+- 	Pull Request කියන්නේ, කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට 	ඉල්ලන Request එකයි.
+
+-	Pull Request එකක් කලාට පස්සේ, Main Branch එකේ තියෙන, Files වල, ඇතුලේ Codes වෙනස් වීම සිදු වේ.
+
+
+	#Pull Requests.png එක බලන්න
+
+-	Pull Request එකක් කරද්දී, වෙනස් වෙන Files, Codes ගැන Full Comaparisan එකක් ලබාදෙනවා. මේකේ, 		රතුපාටින් පෙන්නන්නේ, අයින් වෙච්ච දේවල්, කොළපාටින් පෙන්නනේ, Add වුන දේවල්.
+
+	
+
+	#Comparisam.png එක බලන්න
+
+
+
+
+Marge Conficts
+---------------
+* Marge Confict කියන්නේ, Main Branch එකට, Pull Request එකක් එද්දී, පරස්පරතා තියෙන්න පුළුවන්. මේවා Slove කරන්න, Github එකෙන්ම Option එකක් දීලා තියෙනවා.
+
+
+	වැඩි විස්තර සඳහා, මේ Link එකට යන්න "https://youtu.be/Y6MMLzUZN0Y"
+
+
+
+							
+
+
+
+
+
+
+
+									Changes Revert කරන්න
+									------------------------
+පියවර 01 : Github Desktop එකේ, History එකට යන්න
+පියවර 02 : Right Click කරන්න
+පියවර 03 : "Changes Revert" Button එක Click කරන්න.
+
+
+
+
+
+
+
+
+
+							Git / Github වලින් දේවල් Remove කිරීම
+						------------------------------------------
+
+	01) Remove the caches in git 
+				"del .git\index.lock"
+
+	(VERY DANGOURUS COMMAND)
+	02) Remove commit from github:
+			 පියවර 01:- 	cd "__Repo එක පවතින Directoryය____"
+			 පියවර 02:- 	git reset --soft HEAD~____Delete කරන්න ඕන, Commit එකේ අංකය__
+			 පියවර 03 :-		git push origin +___Brach එකේ නම___ --force
+			 	
+			 	Eg:-  	"git reset --soft HEAD~1"
+			 			"git push origin +main --force"
+
+
+	03)	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------ලස්සන Note එකක් AI වලින් හදාගන්න Prompt එක---------------------------------
+මේ Note එකේ,
+
+කොටු කරලා මැද්දට කරලා තියෙන්නේ :- පාඩම
+මැදට කරලා, යටින් ඉරි ඇඳලා තියෙන්නේ :- ප්‍රධාන මාතෘකා
+වමේ, යටින් ඉරි ඇඳලා තියෙන්නේ :- අනු මාතෘකා
+<red></red>	කියලා ලියලා තියෙන්නේ :- රතු පෑනෙන් ලියවෙන්න ඕන දේවල්
+
+මේ තියෙන විදිහට, කියවන්න හිතෙන විදිහේ, ලස්සනම ලස්සන Note එකක් HTML වලින් හදලා දෙන්න

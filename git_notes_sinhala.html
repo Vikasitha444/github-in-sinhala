@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git සහ GitHub නෝට්ස්</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border: 4px solid #3498db;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2980b9;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .subsection-title {
+            font-size: 1.6em;
+            color: #e74c3c;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #e74c3c;
+            background: linear-gradient(90deg, rgba(231, 76, 60, 0.1), transparent);
+            padding: 10px 15px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .term {
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            border-radius: 12px;
+            border-left: 5px solid #27ae60;
+            transition: transform 0.3s ease;
+        }
+
+        .term:hover {
+            transform: translateX(10px);
+        }
+
+        .term-name {
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .term-description {
+            color: #2c3e50;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .example {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+            font-style: italic;
+            color: #856404;
+        }
+
+        .step {
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-radius: 12px;
+            border-left: 5px solid #28a745;
+            position: relative;
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+            top: 15px;
+            font-size: 1.2em;
+        }
+
+        .step-content {
+            margin-left: 30px;
+        }
+
+        .command {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+            border: 2px solid #34495e;
+        }
+
+        .warning {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #dc3545;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #2196f3;
+            margin: 20px 0;
+            color: #0d47a1;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(52, 73, 94, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 5px 0;
+            transition: background 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .main-title {
+                font-size: 2em;
+            }
+            
+            .navigation {
+                display: none;
+            }
+            
+            .step-number {
+                position: relative;
+                left: 0;
+                margin-bottom: 10px;
+            }
+            
+            .step-content {
+                margin-left: 0;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-to-top:hover {
+            background: #2980b9;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <a href="#terminology" class="nav-link">වචන මාලාව</a>
+        <a href="#steps" class="nav-link">භාවිතා කිරීමේ පියවර</a>
+        <a href="#desktop" class="nav-link">GitHub Desktop</a>
+        <a href="#vscode" class="nav-link">VS Code</a>
+        <a href="#pullrequests" class="nav-link">Pull Requests</a>
+        <a href="#advanced" class="nav-link">Advanced Commands</a>
+    </div>
+
+    <div class="container">
+        <h1 class="main-title">GIT</h1>
+
+        <div class="section" id="terminology">
+            <h2 class="section-title">Terminology (වචන මාලාව)</h2>
+            
+            <div class="term">
+                <div class="term-name">Repository / Repo</div>
+                <div class="term-description">Git විසින් හදන, Project එකේ Folder එක</div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Branch</div>
+                <div class="term-description">Project එකේ, ප්‍රධාන හෝ අනු කොටස් වල ගලායාම</div>
+                <div class="example">
+                    <strong>උදා:-</strong> Main Branch එක කියන්නේ, Friends TV Series එක වගේ<br>
+                    අනිත් Branches කියන්නේ, Friends Reunion Film එක වගේ.<br>
+                    (Main Branch එකේ Flow එකට හානියක් නොවන ලෙස, අනෙක් Branches, Main Branch එකට Add කළ යුතුය)
+                </div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Commit</div>
+                <div class="term-description">කරන ලද වෙනස් කම් Save කිරීමයි. මෙහිදී කරපු වෙනස්කම, දැනුවත් කිරීමට, Message එකක් දමනු ලබයි. කලින් කරපු වෙනස්කම් ඉක්මනින් හඳුනාගැනීමට මෙය වැදගත් වේ.</div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Push</div>
+                <div class="term-description">Local Machine එකේ සිට, Github එකට, Repository එක Upload කළ හැක</div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Pull</div>
+                <div class="term-description">Github එකේ සිට, Local Machine එකට, Repository එක Download කළ හැක</div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Pull Request</div>
+                <div class="term-description">කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට ඉල්ලන Request එක</div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Fork</div>
+                <div class="term-description">Edit කරන්න අවසර නැති Repo එකක්, Clone කරලා, එකේ Edits කරලා, පස්සේ, Main Branch එකට Pull කරන්න අවසර ඉල්ලන Method එකක්.</div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Tags</div>
+                <div class="term-description">එක් Version එකකට අදාළ, Files, Zip කිරීමට භාවිතා කරයි.</div>
+            </div>
+
+            <div class="term">
+                <div class="term-name">Collaborators</div>
+                <div class="term-description">Project එක සාදන්න දායක වෙන, පිරිසයි. මෙයාලට, Repo එක Delete කරන්නයි, තව Collaborators ලට Invite කරන්නයි බැහැ. වෙන ඕන දෙයක් පුළුවන්.</div>
+            </div>
+        </div>
+
+        <div class="section" id="steps">
+            <h2 class="section-title">Git භාවිතා කිරීමේ පියවර</h2>
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <div class="command">cd ___directory___</div>
+                    <p>Project Folder තෝරා දිය යුතුය.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <div class="command">git init</div>
+                    <p>offline, Repository එක හදන්න, අදාළ Local Folder එක සුදානම් කරවයි. මෙහිදී, .git නම් File එකක් සෑදේ.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <div class="command">git status</div>
+                    <p>Folder එකේ, Branch එක, Repo එකට Add නොකළ (Untrack) Files, Commit කළ Files වැනිදෑ බලාගත හැක.</p>
+                    <div class="info-box">(සෑම රතු පාට File එකක්ම Add කළ යුතු වේ.)</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <div class="command">git add --all</div>
+                    <p>Offline Repo එකට, Folder එකේ ඇති, Add නොකළ (Untrack) Files, සියල්ල්ලම එකවර, Repo එකට Add කළ හැක.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <div class="command">git add __File Name____</div>
+                    <p>Offline Repo එකට Add නොකළ (Untrack) Files, එකින් එක, Repo එකට Add කළ හැක</p>
+                    <div class="example">උදා:- git add BracketBalancing.py</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <div class="command">git commit -m "__Message__"</div>
+                    <p>Offline Repo එකේ, සිදු වූ වෙනස් කම් Save කළ හැක. එහිදී, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ, එය, -m අකුරට පසුපසින් දමනු ලබයි.</p>
+                    <div class="example">උදා:- git commit -m "Updated to the new React JS version"</div>
+                </div>
+            </div>
+
+            <div class="info-box">දැන්, Offline Repo එක, Online Github එකට shift කළ හැක.</div>
+
+            <div class="step">
+                <div class="step-number">07</div>
+                <div class="step-content">
+                    <div class="command">git remote add origin https://github.com/__github username____ / ____Repository Name____.git</div>
+                    <p>Offline Repository එකට, Link විය යුතු, Online Github Repository එක, හඳුන්වා දේ.</p>
+                    <div class="example">උදා:- git remote add origin https://github.com/Vikasitha444/bracketbalancing.git</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">08</div>
+                <div class="step-content">
+                    <div class="command">git branch --move __Branch Name__</div>
+                    <p>[Expectation : මේක එක පාරක් කළාම ඇති]<br>
+                    Repository එක, Link කළ යුතු Branch එක තෝරාගනී. (මෙහිදී, --move වෙනුවට -M භාවිතා කළ හැක)</p>
+                    <div class="example">උදා:- git branch -M main</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">09</div>
+                <div class="step-content">
+                    <div class="command">git push -u origin __Branch Name__</div>
+                    <p>Repository එක Local Machine එකේ සිට, Github එකට, Upload කළ හැක.</p>
+                    <div class="example">උදා:- git push -u origin main</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="desktop">
+            <h2 class="section-title">GitHub Desktop භාවිතා කිරීම</h2>
+
+            <div class="info-box">
+                <p>ඉන්පසු, මෙතනින් ඉදිරියට ඇති Github Complex Tasks සිදු කර ගන්න ආකාරය බලමු.</p>
+                <ul style="margin-top: 15px;">
+                    <li>Github වල, Complex Tasks (Github එකේ වෙනස් වුන දේවල්, Local Repo එකේ වෙනස් කිරීම, Branches සැදීම, වගේ දේවල්) CMD Tools වලින් කිරීම, එතරම් Practical නොවේ.</li>
+                    <li>එම නිසා, Github Desktop එක හදුන්වා දී ඇත.</li>
+                    <li>Github Desktop, Local (Offline) Repositories පහසුවෙන් Manage කිරීමට නිර්මාණය කර ඇත.</li>
+                    <li>ඒ මෙන්ම වෙනස්කම් Github Online Repository එකේ Update කිරීමද කළ හැක.</li>
+                    <li>අපිට කරන්න තියෙන්නේ, Repo එක විදිහට, Project Folder එක තෝරා දීම පමණයි. ඒකෙ සිදු වෙන හැම වෙනස්කමක්ම Github Desktop එකට Track කරන්න පුළුවන්.</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Github Desktop එකෙන්, git Commands වලින් වුන දේවල් පහසුවෙන් කිරීම</h3>
+            <div class="info-box">(Github Desktop Open කරගෙන මේ වැඩ ටික කරන්න)</div>
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <strong>Repo එකට, Files, සියල්ල්ලම එකවර, Add කිරීම.</strong>
+                    <p>පියවර 01:- Files</p>
+                    <p>පියවර 02:- Add local repository</p>
+                    <p>පියවර 03:- Choose</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <strong>Link විය යුතු, Online Github Repository එක, තේරීම.</strong>
+                    <p>පියවර 01 :- වමේ උඩම Dropdown එක, Click කිරීම</p>
+                    <p>පියවර 02 :- Select the Repository</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <strong>Repo එක Save විය යුතු Branch එක තෝරාගැනීම. හෝ අවශ්‍ය නම් Branch එක වෙනස් කිරීම. නැත්නම් අලුත් Branch එකක් සෑදීම</strong>
+                    <p>පියවර :- මැද උඩම "Current Branch" Dropdown එකෙන් Repo එක Save විය යුතු Branch එක තෝරාගන්න නැතිනම්, අලුත් Branch එකක් සාදා ගන්න.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <p>දැන්, Github Desktop එක විසින්, ඔබ තෝරාගත් Local Folder එක ඇතුලේ සිදුවන, සියලුම වෙනස්කම්, හඳුනා ගනී. එම නිසා, ඔබ, කිසිවක් නොසිතා, Project එක හදන්න. වෙනස්කම් ගැන, Github Desktop එක බලාගනී.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <p>Offline Repo එකේ, සිදු වූ වෙනස්කම පිළිබඳ Message එකක් දමනු ලැබේ. එය, Summary (Required) තීරුවේ ඇතුලත් කළ හැක. ඉන්පසු "Commit to __Branch Name__" Button එක Click කරන්න.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <strong>Repository එක Local Machine එකේ සිට, Github එකට, Upload කරන්න</strong>
+                    <p>පියවර :- දකුණේ උඩම "Fetch Origin" Dropdown එක Click කරන්න</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="vscode">
+            <h2 class="section-title">Git + VS Code</h2>
+            
+            <div class="info-box">
+                <ul>
+                    <li>Code එකක් ලියන විට, හැම Change එකක්ම, එකින් එක, Track කිරීම ප්‍රායෝගික නොවේ. එම නිසා,</li>
+                    <li>CMD එකේ Run කරන, Steps 08, Code එක Run කරලා, පස්සේ, ඒ Project File එක, VS Code එකට දාන්න විතරයි තියෙන්නේ.</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">පරණ Commit එකක් නැවත ගැනීම</h3>
+            
+            <div class="info-box">
+                <ul>
+                    <li>පරණ Commit කරපු Version එකකට නැවත යාමට අවශ්‍ය නම්, Github Desktop භාවිතා කළ යුතු වේ.</li>
+                    <li>Github Desktop හී "History" Tab එක Click කරන්න.</li>
+                    <li>ලබා ගැනීමට අවශ්‍ය Commit එක උඩ Right Click කරන්න. ඉන් පසු, "Checkout Commit " යන Button එක Click කරන්න.</li>
+                    <li>මෙලෙස පරණ Commit කළ Version එකකට පහසුවෙන් මාරු විය හැක.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="pullrequests">
+            <h2 class="section-title">Pull Requests</h2>
+            
+            <div class="info-box">
+                <ul>
+                    <li>Pull Request කියන්නේ, කරන් ගියපු වෙනස්කම්, Main Branch එකට හෝ වෙනත් Branch එකකට එකතු කිරීමට ඉල්ලන Request එකයි.</li>
+                    <li>Pull Request එකක් කලාට පස්සේ, Main Branch එකේ තියෙන, Files වල, ඇතුලේ Codes වෙනස් වීම සිදු වේ.</li>
+                    <li>Pull Request එකක් කරද්දී, වෙනස් වෙන Files, Codes ගැන Full Comparison එකක් ලබාදෙනවා. මේකේ, රතුපාටින් පෙන්නනන්නේ, අයින් වෙච්ච දේවල්, කොළපාටින් පෙන්නනේ, Add වුන දේවල්.</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Merge Conflicts</h3>
+            
+            <div class="warning">
+                Merge Conflict කියන්නේ, Main Branch එකට, Pull Request එකක් එද්දී, පරස්පරතා තියෙන්න පුළුවන්. මේවා Solve කරන්න, Github එකෙන්ම Option එකක් දීලා තියෙනවා.
+            </div>
+
+            <div class="info-box">
+                වැඩි විස්තර සඳහා, මේ Link එකට යන්න "https://youtu.be/Y6MMLzUZN0Y"
+            </div>
+
+            <h3 class="subsection-title">Changes Revert කරන්න</h3>
+            
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">Github Desktop එකේ, History එකට යන්න</div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">Right Click කරන්න</div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">"Changes Revert" Button එක Click කරන්න.</div>
+            </div>
+        </div>
+
+        <div class="section" id="advanced">
+            <h2 class="section-title">Git / Github වලින් දේවල් Remove කිරීම</h2>
+            
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <strong>Remove the caches in git</strong>
+                    <div class="command">del .git\index.lock</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <div class="warning">(VERY DANGEROUS COMMAND)</div>
+                    <strong>Remove commit from github:</strong>
+                    <div>පියවර 01:- <div class="command">cd "__Repo එක පවතින Directory____"</div></div>
+                    <div>පියවර 02:- <div class="command">git reset --soft HEAD~____Delete කරන්න ඕන, Commit එකේ අංකය__</div></div>
+                    <div>පියවර 03:- <div class="command">git push origin +___Branch එකේ නම___ --force</div></div>
+                    
+                    <div class="example">
+                        Eg:- "git reset --soft HEAD~1"<br>
+                        "git push origin +main --force"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-to-top" onclick="scrollToTop()">↑</button>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.querySelector('.scroll-to-top');
+            if (window.pageYOffset > 300) {
+                scrollButton.style.display = 'block';
+            } else {
+                scrollButton.style.display = 'none';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize scroll button visibility
+        document.querySelector('.scroll-to-top').style.display = 'none';
+    </script>
+</body>
+</html>
